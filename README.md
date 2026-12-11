@@ -6,6 +6,6 @@ We compared three ways to estimate the mean price of 351 moisturizers: systemati
 - [Presentation slides](STAT410_Presentation.pdf), updated with the final data; the slides compare systematic sampling with stratification by name
 - [Written report](STAT410%20project_report.pdf)
 
-**How to run:** Click **Code → Download ZIP**, unzip the folder, and keep the R script and `product_info.csv` together. Open the script in RStudio and click **Source**. No extra packages are needed. Tables appear in the Console and figures in the Plots pane. The full-list mean should be **$77.40**.
+**How to run:** Click **Code → Download ZIP**, unzip the folder, and keep the R script and `product_info.csv` together. Open the script in RStudio and click **Source**. No extra packages are needed. The Console shows the tables and the six starts used in Figure 2. The Plots pane shows Figures 1, 3, 4, and 6. Figure 2 is a diagram in the report (panel B was prepared with help from ChatGPT); the group counts for Figure 5 are in the Console. The full-list mean should be **$77.40**.
 
 Data: Nady Inky, [Sephora Products and Skincare Reviews, version 2](https://www.kaggle.com/datasets/nadyinky/sephora-products-and-skincare-reviews/versions/2), March 2023, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

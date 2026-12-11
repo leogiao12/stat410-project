@@ -103,6 +103,8 @@ project_results$Draws <- data.frame(draw = seq_len(B), estimates)
 
 # First sample ----
 project_results$SelectedStarts <- all_starts[first_starts, ]
+# Starts shown in Figure 2B (diagram prepared with help from ChatGPT).
+cat("Six selected starts:", sort(first_starts), "\n")
 strata_table <- function(method, plan, sample) {
   data.frame(method = method, stratum = names(plan$rows), N = plan$size, n = plan$take,
              weight = plan$weight, pop_mean = sapply(plan$rows, function(i) mean(price[i])),
@@ -156,7 +158,6 @@ project_results$Diagnostics <- data.frame(metric, value)
 y <- products$price_usd
 N <- length(y)
 mu <- full_mean
-starts <- sort(project_results$SelectedStarts$start)
 comparison <- project_results$Comparison
 draws <- project_results$Draws
 ink <- "#222822"
@@ -196,43 +197,6 @@ new_figure <- function(panels = matrix(1L), heights = rep(1, nrow(panels))) {
   abline(h = 0, col = muted, lwd = .7)
   mtext("Price band (USD)", 1, 1.65, cex = .96)
   mtext("Products", 2, 2.15, las = 0, cex = .96)
-}
-
-# Figure 2: Six systematic starts
-{
-  new_figure(matrix(1:2, ncol = 1), heights = c(.34, .66))
-  par(mar = c(.1, .2, 0, .2))
-  panel(c(0, 100), c(0, 1))
-  text(0, .9, "A   Add 54 to each row number", adj = 0, font = 2, cex = 1.02)
-  row <- function(k, yy) {
-    ix <- seq(k, N, by = 54)
-    xs <- seq(16, 92, length.out = 7)[seq_along(ix)]
-    text(0, yy, paste0("Start ", k), adj = 0, cex = .96)
-    for (i in seq_len(length(ix) - 1)) {
-      arrows(xs[i]+3.8, yy, xs[i+1]-3.8, yy, length = .053, angle = 28, col = muted, lwd = .8)
-    }
-    text(xs, yy, ix, cex = .99, col = teal, font = 2)
-  }
-  row(1, .56)
-  row(28, .24)
-  par(mar = c(2.6, 3.30, 2.15, .48))
-  panel(c(.15, 54.84), c(.72, 7.42))
-  mtext("B   Follow the six selected starts", 3, line = .79, at = .15, adj = 0, font = 2, cex = 1.02)
-  lengths_by_start <- ifelse(1:54<=27, 7, 6)
-  segments(1:54, 1, 1:54, lengths_by_start, col = "#A6B2AA", lwd = .80)
-  abline(v = 27.5, col = "#C6C9C2", lty = 3, lwd = .75)
-  i <- seq_len(length(starts)-1)
-  segments(starts[i], lengths_by_start[starts[i]], starts[i+1], 1, col = ochre, lty = "42", lwd = 1.14)
-  start_id <- 1+(seq_len(N)-1)%%54
-  level <- 1+(seq_len(N)-1)%/%54
-  points(start_id, level, pch = 16, col = "#8D9D93", cex = .5)
-  segments(starts, 1, starts, lengths_by_start[starts], col = teal, lwd = 2.25)
-  chosen <- start_id %in% starts
-  points(start_id[chosen], level[chosen], pch = 21, bg = teal, col = "white", lwd = .34, cex = .86)
-  axis(2, at = 1:7, tick = FALSE)
-  axis(1, at = c(1, 9, 18, 27, 36, 45, 54), lwd = 0, lwd.ticks = .7)
-  mtext("Starting position in the saved list", 1, 1.62, cex = .92)
-  mtext("Position within start", 2, 2.05, las = 0, cex = .92)
 }
 
 # Figure 3: Correlation by row spacing
