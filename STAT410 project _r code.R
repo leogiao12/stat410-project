@@ -2,16 +2,21 @@
 # Data: Nady Inky, Sephora Products and Skincare Reviews (Kaggle, v2, CC BY 4.0).
 
 # Data ----
+# Open product_info.csv. If R can't find it, choose the file.
 script <- tryCatch(sys.frame(1)$ofile, error = function(e) NULL)
 csv_path <- if (is.null(script)) "product_info.csv" else file.path(dirname(script), "product_info.csv")
 if (!file.exists(csv_path)) csv_path <- file.choose()
 raw <- read.csv(csv_path, na.strings = "", encoding = "UTF-8", stringsAsFactors = FALSE)
+
+# The CSV has other products too. We use the category and name to find face moisturizers.
 name <- gsub("\u00e8", "e", tolower(raw$product_name), fixed = TRUE)
 category <- with(raw, primary_category == "Skincare" & secondary_category == "Moisturizers" &
                       tertiary_category %in% c("Moisturizers", "Night Creams"))
 face <- grepl("\\b(creams?|cremes?|moisturi[sz]ers?)\\b", name, perl = TRUE)
 body <- grepl("\\b(body|hand|foot|shave)\\b", name, perl = TRUE)
 rows <- which(category & face & !body)
+
+# Keep the products in the same order as the CSV for systematic sampling.
 cols <- c("product_id", "brand_name", "product_name", "price_usd", "size",
           "primary_category", "secondary_category", "tertiary_category", "highlights")
 products <- data.frame(row = seq_along(rows), source_row = rows, raw[rows, cols])
@@ -19,6 +24,7 @@ products <- data.frame(row = seq_along(rows), source_row = rows, raw[rows, cols]
 price <- products$price_usd
 N <- length(price)
 n <- 39
+# This is the mean price for the whole list, before we take a sample.
 full_mean <- mean(price)
 cat("Products:", N, "   Mean price (USD):", round(full_mean, 2), "\n")
 project_results <- list()
